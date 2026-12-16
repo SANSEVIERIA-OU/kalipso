@@ -26,7 +26,8 @@ metadata, the Plasma widget, the GNOME extension and the KWin script); CI fails 
 4. Merge the pull request. The **Release** workflow sees a version on `main` that has no tag yet, tags
    that commit `vX.Y`, builds every package on Linux (Ubuntu, and Arch for `kalipso-bin`), macOS and
    Windows, makes the Windows installer, writes `SHA256SUMS`, attests where each file was built
-   (`gh attestation verify <file> -R SANSEVIERIA-OU/kalipso`), publishes the release as latest, and
+   (`gh attestation verify <file> -R brianidavide/kalipso`; files of 2.1–3.3, built while the repository
+   was at SANSEVIERIA-OU, verify with `--owner SANSEVIERIA-OU`), publishes the release as latest, and
    updates `kalipso-bin` and `kalipso` on AUR. Its notes list the merged pull requests and explain how to
    open unsigned packages. A push whose version is already released does nothing; a tag pushed by hand
    (`git tag v2.1 && git push origin v2.1`) releases the same way.
@@ -80,7 +81,7 @@ CI run:
 
 ```sh
 sudo apt install wixl imagemagick                     # wixl-heat comes with wixl
-gh run download <run id> -R SANSEVIERIA-OU/kalipso -n kalipso-windows-2022 -D windows
+gh run download <run id> -R brianidavide/kalipso -n kalipso-windows-2022 -D windows
 tools/make-msi.sh windows/kalipso 2.0 dist            # → dist/kalipso-v2.0-windows-x64.msi
 ```
 

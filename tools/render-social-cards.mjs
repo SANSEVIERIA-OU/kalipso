@@ -25,7 +25,7 @@ for(const locale of locales){
  main{border-inline-start:8px solid var(--site-accent);padding-inline-start:32px}
  h1{font-size:68px;line-height:1.2;letter-spacing:-.02em;margin:0;font-weight:700;overflow-wrap:anywhere;text-wrap:balance}
  footer span:last-child{unicode-bidi:isolate}
- </style></head><body><header><img src="assets/mark.svg" alt=""><span dir="ltr">sansevieria-ou.github.io/kalipso</span></header>
+ </style></head><body><header><img src="assets/mark.svg" alt=""><span dir="ltr">brianidavide.github.io/kalipso</span></header>
  <main><h1></h1></main><footer><span dir="ltr">Linux · Windows · macOS</span><span id="language"></span></footer></body></html>`);
  await page.locator('h1').evaluate((e,title)=>{e.textContent=title},catalog.s79b9b113ba17);
  await page.locator('#language').evaluate((e,title)=>{e.textContent=title},locale.name);

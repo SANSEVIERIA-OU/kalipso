@@ -29,7 +29,7 @@ Kalipso downloads that language's speech model once (the size is shown before do
 
 ### Debian, Ubuntu and Fedora
 
-Download the `.deb` or the `.rpm` from the [releases page](https://github.com/SANSEVIERIA-OU/kalipso/releases), then:
+Download the `.deb` or the `.rpm` from the [releases page](https://github.com/brianidavide/kalipso/releases), then:
 
 ```sh
 sudo apt install ./kalipso_*_amd64.deb      # Debian 13, Ubuntu 24.04 or newer
@@ -48,7 +48,7 @@ To build from source instead (Debian, Ubuntu):
 
 ```sh
 sudo apt install build-essential cmake ninja-build git qt6-base-dev qt6-svg-dev qt6-l10n-tools qt6-tools-dev libpipewire-0.3-dev pkg-config pipewire-bin
-git clone https://github.com/SANSEVIERIA-OU/kalipso.git
+git clone https://github.com/brianidavide/kalipso.git
 cd kalipso
 cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX="$HOME/.local"
 cmake --build build
@@ -57,7 +57,7 @@ cmake --install build
 
 ### Windows and macOS
 
-From the [releases page](https://github.com/SANSEVIERIA-OU/kalipso/releases): on Windows, the `.msi` installs
+From the [releases page](https://github.com/brianidavide/kalipso/releases): on Windows, the `.msi` installs
 Kalipso for every user with an entry in the Start menu (the `.zip` runs without installing); on macOS,
 open the `.dmg` and drag Kalipso to Applications. The packages are not signed yet: Windows SmartScreen
 asks you to confirm (*More info → Run anyway*); on macOS open it once, then choose *Open Anyway* in
@@ -67,10 +67,10 @@ see [macOS and Windows builds](system-speech.md), also for building them yoursel
 ### Plasma widget and GNOME extension only
 
 Download the widget (`kalipso-plasma.plasmoid`) or the extension (`kalipso-gnome.zip`) from the
-[releases page](https://github.com/SANSEVIERIA-OU/kalipso/releases), or build them with
+[releases page](https://github.com/brianidavide/kalipso/releases), or build them with
 `python3 desktop/package.py`, then follow [installing the widget or extension](../desktop/README.md).
 For voice following they need the **companion**: download `kalipso-companion` from the
-[releases page](https://github.com/SANSEVIERIA-OU/kalipso/releases), unpack it and run `./install`, then
+[releases page](https://github.com/brianidavide/kalipso/releases), unpack it and run `./install`, then
 choose **Settings → Language you speak** in the widget or extension. See
 [voice following on Linux](local-engine.md).
 
@@ -86,7 +86,7 @@ Updating keeps your scripts, your reading positions and your settings; so does u
 | Windows | run the new `.msi`: it replaces the old version | Settings → Apps → Installed apps → Kalipso → Uninstall |
 | macOS | drag the new Kalipso to Applications, replacing the old one | move Kalipso from Applications to the Bin |
 
-To go back to an earlier version, install its package from the [releases page](https://github.com/SANSEVIERIA-OU/kalipso/releases) over the new one; your scripts and settings stay:
+To go back to an earlier version, install its package from the [releases page](https://github.com/brianidavide/kalipso/releases) over the new one; your scripts and settings stay:
 
 | System | Back to an earlier version |
 | --- | --- |

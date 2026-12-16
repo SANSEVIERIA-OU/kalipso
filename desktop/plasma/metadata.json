@@ -4,7 +4,7 @@
     "Name": "Kalipso",
     "Description": "A teleprompter on your desktop: read Kalipso's scripts, or one written here, near your camera, scroll at a steady speed or follow your voice with local speech recognition. Nothing you say leaves your computer.",
     "Icon": "media-record",
-    "Version": "3.3",
+    "Version": "3.4",
     "License": "LicenseRef-SANSEVIERIA-1.1",
     "Authors": [
       {
@@ -12,8 +12,8 @@
       }
     ],
     "Category": "Utilities",
-    "Website": "https://sansevieria-ou.github.io/kalipso/",
-    "BugReportUrl": "https://github.com/SANSEVIERIA-OU/kalipso/issues",
+    "Website": "https://brianidavide.github.io/kalipso/",
+    "BugReportUrl": "https://github.com/brianidavide/kalipso/issues",
     "Name[bg]": "Kalipso",
     "Description[bg]": "Аутокю на работния плот: четете текстовете на Kalipso или текст, написан тук, близо до камерата, превъртайте с постоянна скорост или следвайте гласа си с локално разпознаване на реч. Нищо от казаното не напуска компютъра ви.",
     "Name[hr]": "Kalipso",
