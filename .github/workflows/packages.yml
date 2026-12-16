@@ -52,7 +52,7 @@ jobs:
           test ! -e /usr/share/gnome-shell/extensions/kalipso@sansevieria-ou.github.io
       - name: The .rpm in Fedora
         run: |
-          docker run --rm -v "$PWD/pkg:/pkg:ro" fedora:latest bash -euxo pipefail -c '
+          docker run --rm -v "$PWD/pkg:/pkg:ro" mirror.gcr.io/library/fedora:latest bash -euxo pipefail -c '
             dnf install -y /pkg/first/kalipso-*.rpm
             QT_QPA_PLATFORM=offscreen kalipso --version
             QT_QPA_PLATFORM=offscreen kalipso --demo --quit-after 1000

@@ -55,7 +55,7 @@ jobs:
           fetch-depth: 0
       - name: Build, check and install the Arch package
         run: |
-          docker run --rm -v "$PWD:/src:ro" -e COMMIT="$(git rev-parse HEAD)" archlinux:base-devel bash -euo pipefail -c '
+          docker run --rm -v "$PWD:/src:ro" -e COMMIT="$(git rev-parse HEAD)" mirror.gcr.io/library/archlinux:base-devel bash -euo pipefail -c '
             pacman -Syu --noconfirm --needed git cmake ninja qt6-base qt6-svg qt6-tools pipewire python hicolor-icon-theme namcap >/dev/null
             useradd -m builder
             install -d -o builder /home/builder/pkg

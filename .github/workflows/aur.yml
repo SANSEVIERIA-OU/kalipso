@@ -61,7 +61,7 @@ jobs:
           grep -H "^pkgver=\|^pkgrel=\|^sha256sums=" aur/*/PKGBUILD
       - name: Write .SRCINFO (makepkg in an Arch container)
         run: |
-          docker run --rm -v "$PWD/aur:/aur" archlinux:base-devel bash -c \
+          docker run --rm -v "$PWD/aur:/aur" mirror.gcr.io/library/archlinux:base-devel bash -c \
             'useradd -m builder && chown -R builder /aur && for dir in /aur/*/; do su builder -c "cd $dir && makepkg --printsrcinfo > .SRCINFO"; done'
           sudo chown -R "$(id -u):$(id -g)" aur
           cat aur/*/.SRCINFO
