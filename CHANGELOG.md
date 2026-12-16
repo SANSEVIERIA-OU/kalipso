@@ -10,6 +10,9 @@ version brings, for the people who use it.
   brianidavide.github.io/kalipso. Old repository links redirect; the old website address forwards
   to the new one. App, widget, extension and package metadata point to the new addresses.
   App identifiers, settings and data are unchanged, so nothing moves on your computer.
+- Kalipso starts faster on macOS. It no longer loads every installed font and asks the system for
+  its microphones at startup: the font list and the microphones are read when Settings opens or
+  listening starts. On GitHub's macOS runner this was about half of the startup time.
 - Davide Briani is named in NOTICE as the rights holder.
 - Kalipso is under SANSEVIERIA License 1.1, which replaces 1.0. Copies received under 1.0 keep
   their rights. The GNOME extension's terms and third-party terms are unchanged.

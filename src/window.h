@@ -150,6 +150,7 @@ private:
     void downloadLanguage(const QString &code);
     // The microphones connected now, keeping the one chosen even when it is unplugged.
     void refreshMicrophones();
+    void listReaderFonts();
     void saveMicrophone();
     void startMicrophoneTest();
     // A finished test says whether Kalipso heard a voice; otherwise the note comes back.
@@ -250,6 +251,9 @@ private:
     std::function<void()> updateSpeechFields_;
     QLineEdit *speechLibrary_ = nullptr, *modelPath_ = nullptr;
     QComboBox *microphone_;
+    bool microphonesListed_ = false;
+    QComboBox *readerFont_ = nullptr;
+    bool readerFontsListed_ = false;
     // Settings → Microphone → Test: a level meter, and whether a voice came through.
     MicrophoneCapture microphoneTest_;
     QPushButton *testMicrophone_;
