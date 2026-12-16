@@ -632,14 +632,13 @@ QString spokenName(const QString &code) {
     const char *name = names.value(code);
     return name ? QCoreApplication::translate("MainWindow", name) : SpeechCatalog::languageName(code);
 }
-// In a list: the language's own name, as people look for it ("Deutsch", "Italiano"), unless no font
-// on this computer has its letters; then the interface's name for it, capitalised ("Giapponese").
+// In a list: the language's own name, as people look for it ("Deutsch", "Italiano"); the interface's
+// name for it, capitalised, when the catalog has none. Kalipso ships Noto fonts for every writing
+// system it lists (CJK included), so the own name is always legible. Asking the font database instead
+// made macOS load every installed font at startup: 200-370 ms on GitHub's runner.
 QString listedName(const QString &code) {
     const auto own = SpeechCatalog::languageName(code);
-    const auto system = QHash<QString, QFontDatabase::WritingSystem>{{"ja", QFontDatabase::Japanese},
-                                                                     {"zh", QFontDatabase::SimplifiedChinese}}
-                            .value(code, QFontDatabase::Latin);
-    if (own != code && !QFontDatabase::families(system).isEmpty())
+    if (own != code)
         return own;
     auto name = spokenName(code);
     if (!name.isEmpty())
@@ -2470,8 +2469,10 @@ QString MainWindow::statusText() const {
 void MainWindow::refreshRunning() { refreshReading(); }
 
 void MainWindow::showSettings(QWidget *field) {
-    if (!settings_->isVisible())
+    if (!settings_->isVisible()) {
         refreshMicrophones();
+        listReaderFonts();
+    }
     settings_->show();
     settings_->raise();
     settings_->activateWindow();
@@ -2496,6 +2497,8 @@ void MainWindow::startListening() {
     microphoneSilent_ = false;
     if (microphoneTestEnd_.isActive())
         stopMicrophoneTest(false); // Listening takes the microphone over.
+    if (!microphonesListed_)
+        refreshMicrophones(); // A name typed by hand in earlier versions becomes the device's id.
     speech_.setScript(script_->toPlainText(), tracker_.position());
     SpeechRequest request;
     request.backend = backend_->currentData().toString();
@@ -2776,10 +2779,12 @@ QWidget *MainWindow::makeReadingSettings() {
     auto *font = new SettingsComboBox;
     font->setObjectName("readerFont");
     font->addItem(tr("Interface font"), QString());
-    for (const auto &family : QFontDatabase::families())
-        if (!QFontDatabase::isPrivateFamily(family) &&
-            QFontDatabase::writingSystems(family).contains(QFontDatabase::Latin))
-            font->addItem(family, family);
+    // The installed fonts are listed when Settings opens (listReaderFonts): on macOS, listing them
+    // loads every font on the computer, which took most of a second at startup.
+    if (const auto saved = settings.value("reading/fontFamily").toString();
+        !saved.isEmpty() && QFontDatabase::hasFamily(saved))
+        font->addItem(saved, saved);
+    readerFont_ = font;
     font->setToolTip(tr("Any installed font, for example one designed for easier reading such as Atkinson "
                         "Hyperlegible or OpenDyslexic."));
     const auto savedFont = settings.value("reading/fontFamily").toString();
@@ -3132,7 +3137,15 @@ QWidget *MainWindow::makeSpeechSettings() {
     microphone->setObjectName("microphone");
     microphone->opening = [this] { refreshMicrophones(); };
     microphone_ = microphone;
-    refreshMicrophones();
+    // The saved choice until Settings opens or listening starts: asking the system for its
+    // microphones takes 70-100 ms on macOS, too long to spend at every startup.
+    const auto savedMicrophone = settings.value("speech/microphone").toString().trimmed();
+    const auto savedName = settings.value("speech/microphoneName").toString();
+    microphone_->addItem(savedMicrophone.isEmpty() ? tr("System microphone")
+                         : savedName.isEmpty()     ? savedMicrophone
+                                                   : savedName,
+                         savedMicrophone);
+    microphone_->setItemData(0, savedName, Qt::UserRole + 1);
     connect(microphone_, &QComboBox::activated, this, [this] {
         saveMicrophone();
         if (microphoneTest_.active() || microphoneTestEnd_.isActive())
@@ -3779,11 +3792,27 @@ void MainWindow::saveMicrophone() {
     settings.setValue("speech/microphoneName", microphone_->currentData(Qt::UserRole + 1));
 }
 
+void MainWindow::listReaderFonts() {
+    if (readerFontsListed_)
+        return;
+    readerFontsListed_ = true;
+    const auto current = readerFont_->currentData().toString();
+    const QSignalBlocker block(readerFont_);
+    while (readerFont_->count() > 1)
+        readerFont_->removeItem(1);
+    for (const auto &family : QFontDatabase::families())
+        if (!QFontDatabase::isPrivateFamily(family) &&
+            QFontDatabase::writingSystems(family).contains(QFontDatabase::Latin))
+            readerFont_->addItem(family, family);
+    readerFont_->setCurrentIndex(std::max(0, readerFont_->findData(current)));
+}
+
 void MainWindow::refreshMicrophones() {
     QSettings settings;
     const auto chosen = microphone_->count() ? microphone_->currentData().toString()
                                              : settings.value("speech/microphone").toString().trimmed();
     const auto devices = Microphones::list();
+    microphonesListed_ = true;
     struct Item {
         QString text, id, name;
         bool operator==(const Item &) const = default;

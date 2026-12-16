@@ -86,6 +86,16 @@ The release-only macOS exception retains `within_budgets: false`, records the ex
 release tags after 3.2 remain strict. The runner collects all workloads before the report enforces
 budgets; a crashing startup still fails immediately. See [release policy](releasing.md#explicit-exception-for-31-and-32).
 
+**Cause found (16 December 2026).** Startup phases timed on the macOS runner (a temporary trace of
+wall-clock marks, offscreen as in CI, 15 launches) showed that one call took 200-370 ms of a
+600-930 ms median: the first font-database query that asks which fonts cover a writing system.
+On macOS that loads every installed font; on Linux the same phase took 0.5 ms. It came from the
+voice-language list, which checked for a Japanese or Chinese font although Kalipso ships Noto CJK,
+and from the reader font list. Listing the microphones took another 70-100 ms (Linux: 15 ms).
+Since 3.4 the language list no longer asks, and the font list and the microphones are read when
+Settings opens or listening starts. Remaining macOS costs above Linux: reader page construction
+(~90 ms), theme application (~55 ms) and loading the bundled fonts (~30-45 ms).
+
 The 3.1 release run measured startup p95 of 1,878 ms and needed no exception. During 3.2
 validation, commit `5dfeccf` measured 2,195 ms (median 1,261 ms), while functional tests and all
 other measured budgets passed. These virtual runner results leave the variability unresolved.

@@ -338,7 +338,7 @@
   <releases>
     <release version="3.4" date="2026-12-16" type="stable">
       <description>
-        <p>Kalipso moved to github.com/brianidavide/kalipso, with the website at brianidavide.github.io/kalipso. Settings and data are unchanged. The licence is now SANSEVIERIA License 1.1.</p>
+        <p>Kalipso moved to github.com/brianidavide/kalipso, with the website at brianidavide.github.io/kalipso. Settings and data are unchanged. Kalipso starts faster on macOS. The licence is now SANSEVIERIA License 1.1.</p>
       </description>
     </release>
     <release version="3.3" date="2026-11-12" type="stable">
