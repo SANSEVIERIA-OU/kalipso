@@ -27,7 +27,7 @@ jobs:
           node tests/contrast.test.mjs
       - name: Install QML and GJS engines
         run: |
-          sudo apt-get update
+          { grep -rl packages.microsoft.com /etc/apt/sources.list.d || true; } | xargs -r sudo rm -f; sudo apt-get update
           sudo apt-get install -y --no-install-recommends gjs qml6-module-qttest qml6-module-qtquick qml6-module-qtqml-workerscript qml6-module-qtquick-window qt6-declarative-dev-tools
       - name: Run the tracker in the Plasma (QML) and GNOME (GJS) engines
         run: python3 tests/script_runtimes.py /usr/lib/qt6/bin/qmltestrunner "$(command -v gjs)"

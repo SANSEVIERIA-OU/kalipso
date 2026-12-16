@@ -30,7 +30,7 @@ jobs:
         shell: bash
         run: |
           case "$RUNNER_OS" in
-            Linux) sudo apt-get update -qq && sudo apt-get install -y -qq libreoffice-impress python3-uno xvfb >/dev/null ;;
+            Linux) { grep -rl packages.microsoft.com /etc/apt/sources.list.d || true; } | xargs -r sudo rm -f; sudo apt-get update -qq && sudo apt-get install -y -qq libreoffice-impress python3-uno xvfb >/dev/null ;;
             Windows) choco install libreoffice-fresh -y --no-progress >/dev/null ;;
             macOS) brew install --cask libreoffice >/dev/null ;;
           esac
