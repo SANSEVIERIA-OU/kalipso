@@ -4,6 +4,18 @@ Kalipso's versions go up one step at a time (0.1, 0.2 … 1.0, 1.1 …), one per
 published for every system (see [docs/releasing.md](docs/releasing.md)). This file lists what each
 version brings, for the people who use it.
 
+## 3.4 — 16 December 2026
+
+- Kalipso's home is now github.com/brianidavide/kalipso, with the website at
+  brianidavide.github.io/kalipso. Old repository links redirect; the old website address forwards
+  to the new one. App, widget, extension and package metadata point to the new addresses.
+  App identifiers, settings and data are unchanged, so nothing moves on your computer.
+- Davide Briani is named in NOTICE as the rights holder.
+- Kalipso is under SANSEVIERIA License 1.1, which replaces 1.0. Copies received under 1.0 keep
+  their rights. The GNOME extension's terms and third-party terms are unchanged.
+- Files of 3.4 and later verify with `gh attestation verify <file> -R brianidavide/kalipso`;
+  those of 2.1–3.3 with `--owner SANSEVIERIA-OU`.
+
 ## 3.3 — 12 November 2026
 
 - The script library's controls stay in place. Select and Done are the same button in the same

@@ -122,8 +122,8 @@ def entries(files, generated, licence):
         f'Original code in this component: {name}; full text in LICENSE.\n'
         'Separately marked third-party material retains its own terms.\n'
         'This archive contains the component source. Preserve notices when redistributing.\n'
-        'Project source and build scripts: https://github.com/SANSEVIERIA-OU/kalipso\n'
-        'Licensing contact: https://github.com/SANSEVIERIA-OU/kalipso/issues\n'
+        'Project source and build scripts: https://github.com/brianidavide/kalipso\n'
+        'Licensing contact: https://github.com/brianidavide/kalipso/issues\n'
         'The licence of this component is not an alternative licence for other components.\n'
     )
     return ([(destination, source.read_bytes()) for source, destination in files + NOTICES + [(licence, 'LICENSE')]]

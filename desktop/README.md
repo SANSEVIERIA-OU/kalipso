@@ -6,11 +6,11 @@ out and back in, then turn it on in Kalipso's **Settings → Appearance → GNOM
 Extensions app). This page is for using them without
 the app's packages.
 
-Their files are on the [releases page](https://github.com/SANSEVIERIA-OU/kalipso/releases)
+Their files are on the [releases page](https://github.com/brianidavide/kalipso/releases)
 (`kalipso-plasma.plasmoid`, `kalipso-gnome.zip`). To build them instead, from a clone of the repository:
 
 ```sh
-git clone https://github.com/SANSEVIERIA-OU/kalipso.git
+git clone https://github.com/brianidavide/kalipso.git
 cd kalipso
 python3 desktop/package.py
 ```

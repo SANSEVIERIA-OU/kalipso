@@ -9,7 +9,7 @@ from urllib.parse import urlparse
 import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parent.parent
-BASE = 'https://sansevieria-ou.github.io/kalipso/'
+BASE = 'https://brianidavide.github.io/kalipso/'
 LOCALES = json.loads((ROOT / 'translations/locales.json').read_text(encoding='utf-8'))
 
 

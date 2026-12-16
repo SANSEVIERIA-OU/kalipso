@@ -165,14 +165,14 @@ unidentified PrivatePrompter column.
 
 No winner is claimed: products, platforms and paid tiers serve different needs. The comparison should
 be updated from primary sources when features change, with unknowns retained until evidence is found.
-The tracking discussion is [issue #41](https://github.com/SANSEVIERIA-OU/kalipso/issues/41).
+The tracking discussion is [issue #41](https://github.com/brianidavide/kalipso/issues/41).
 
 ## Sources and verification boundaries
 
 Kalipso: [reader and controls](standalone.md), [imports](scripts.md), [speech backends](system-speech.md),
 [Linux speech](local-engine.md), [translation status](translations.md), [accessibility scope](accessibility.md),
 [platform CI](../.github/workflows/platforms.yml), [Impress CI](../.github/workflows/impress.yml), and the
-[2.9 release](https://github.com/SANSEVIERIA-OU/kalipso/releases/tag/v2.9). Code and automated tests were
+[2.9 release](https://github.com/brianidavide/kalipso/releases/tag/v2.9). Code and automated tests were
 reviewed; physical-device and speech-accuracy limitations above still apply.
 
 Competitors: primary documentation below, consulted on 4 November 2026. We did not buy subscriptions,
@@ -181,7 +181,7 @@ store availability vary by country and can change; exact prices are deliberately
 QPrompt's linked manual was not fully readable, some store pages were inaccessible, and some
 product lines have conflicting language/support claims. Those gaps are kept visible as `?` or scoped notes.
 
-[k]: https://sansevieria-ou.github.io/kalipso/
+[k]: https://brianidavide.github.io/kalipso/
 [vp]: https://voiceprompter.app/mac/
 [vpweb]: https://voiceprompter.app/web/
 [t]: https://github.com/f/textream

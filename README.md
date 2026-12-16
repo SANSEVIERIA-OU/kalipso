@@ -4,8 +4,8 @@
 keep the reader next to your webcam, and advance with your voice, at a steady pace, or with a key,
 pedal or phone. Speech recognition runs on your computer.
 
-[Download](https://github.com/SANSEVIERIA-OU/kalipso/releases/latest) ·
-[Website and browser demo](https://sansevieria-ou.github.io/kalipso/) ·
+[Download](https://github.com/brianidavide/kalipso/releases/latest) ·
+[Website and browser demo](https://brianidavide.github.io/kalipso/) ·
 [User guide](docs/standalone.md) · [Installation](docs/install.md) ·
 [Comparison with other teleprompters](docs/comparison.md)
 
@@ -64,7 +64,7 @@ See [Plasma and GNOME installation and behavior](desktop/README.md).
 
 ## Install
 
-Get packages from the [latest release](https://github.com/SANSEVIERIA-OU/kalipso/releases/latest).
+Get packages from the [latest release](https://github.com/brianidavide/kalipso/releases/latest).
 Packages are not yet signed with a trusted publisher certificate or notarized; Windows and macOS
 may ask for confirmation. Releases include `SHA256SUMS` and GitHub build provenance attestations.
 
@@ -158,7 +158,7 @@ ctest --test-dir build --output-on-failure
 Install platform dependencies first: [Linux/source build](docs/install.md),
 [Windows and macOS](docs/system-speech.md). For contributions, tests and release conventions, read
 [CONTRIBUTING.md](CONTRIBUTING.md). Report problems with your OS/desktop, Kalipso version and steps to
-reproduce in [Issues](https://github.com/SANSEVIERIA-OU/kalipso/issues). Release history lives in
+reproduce in [Issues](https://github.com/brianidavide/kalipso/issues). Release history lives in
 [CHANGELOG.md](CHANGELOG.md).
 
 ## License

@@ -19,7 +19,7 @@ LOCALES = json.loads((I18N / 'locales.json').read_text(encoding='utf-8'))
 SOURCE = json.loads((I18N / 'source.json').read_text(encoding='utf-8'))
 STRUCTURE = json.loads((I18N / 'structure.json').read_text(encoding='utf-8'))
 PLACEHOLDERS = re.compile(r'%(?:[1-9]\d*|[nsd])|\{(?:seconds|version)\}')
-BASE = 'https://sansevieria-ou.github.io/kalipso/'
+BASE = 'https://brianidavide.github.io/kalipso/'
 
 
 def encoded(value):
@@ -160,10 +160,10 @@ def website(locale, catalog, version):
         'applicationCategory': 'MultimediaApplication',
         'operatingSystem': ['Linux', 'Windows 10 or later (x64)', 'macOS 14.4 or later (Apple Silicon)'],
         'softwareVersion': version, 'inLanguage': code, 'image': image_url,
-        'downloadUrl': 'https://github.com/SANSEVIERIA-OU/kalipso/releases/latest',
-        'sameAs': 'https://github.com/SANSEVIERIA-OU/kalipso',
+        'downloadUrl': 'https://github.com/brianidavide/kalipso/releases/latest',
+        'sameAs': 'https://github.com/brianidavide/kalipso',
         # The download/version record describes the published release, not the development tree.
-        'license': 'https://github.com/SANSEVIERIA-OU/kalipso/blob/v' + version + '/LICENSE',
+        'license': 'https://github.com/brianidavide/kalipso/blob/v' + version + '/LICENSE',
         'offers': {'@type': 'Offer', 'price': '0', 'priceCurrency': 'USD'},
     }
     data = encoded(application).replace('<', '\\u003c')
@@ -195,8 +195,8 @@ def website(locale, catalog, version):
               if code == 'it' else
               'Commercial offerings are subject to the licence conditions. The GNOME extension has separate terms.')
     note = ('<p class="translation-status" lang="' + ('it' if code == 'it' else 'en') + '">'
-            + current + '<a href="https://github.com/SANSEVIERIA-OU/kalipso/blob/main/LICENSE">SANSEVIERIA <span class="keep">License 1.1</span></a>. '
-            + detail + ' <a href="https://github.com/SANSEVIERIA-OU/kalipso/blob/main/NOTICE">NOTICE</a>.</p>')
+            + current + '<a href="https://github.com/brianidavide/kalipso/blob/main/LICENSE">SANSEVIERIA <span class="keep">License 1.1</span></a>. '
+            + detail + ' <a href="https://github.com/brianidavide/kalipso/blob/main/NOTICE">NOTICE</a>.</p>')
     text = text.replace(' </div>\n</footer>', '  ' + note + '\n </div>\n</footer>')
     return '<!-- Generated from translations/site.html and translations/catalogs. -->\n' + text
 

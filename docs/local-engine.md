@@ -58,7 +58,7 @@ kalipso-voice-setup --language en --backend vosk   # another engine than the usu
 companion is already there.
 
 **You use only the widget or the extension**, without the app: download
-`kalipso-companion-…-linux-x86_64.tar.gz` from the [releases page](https://github.com/SANSEVIERIA-OU/kalipso/releases),
+`kalipso-companion-…-linux-x86_64.tar.gz` from the [releases page](https://github.com/brianidavide/kalipso/releases),
 then:
 
 ```sh
@@ -79,7 +79,7 @@ sudo apt install build-essential cmake git qt6-base-dev libpipewire-0.3-dev pkg-
 # Arch / EndeavourOS
 sudo pacman -S --needed base-devel cmake git qt6-base pipewire pipewire-audio pkgconf python
 
-git clone https://github.com/SANSEVIERIA-OU/kalipso.git
+git clone https://github.com/brianidavide/kalipso.git
 cd kalipso
 python3 tools/install-local-engine.py --language it
 ```

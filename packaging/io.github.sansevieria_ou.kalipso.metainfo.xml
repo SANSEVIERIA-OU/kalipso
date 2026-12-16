@@ -331,11 +331,16 @@
     <category>Office</category>
     <category>Presentation</category>
   </categories>
-  <url type="homepage">https://sansevieria-ou.github.io/kalipso/</url>
-  <url type="bugtracker">https://github.com/SANSEVIERIA-OU/kalipso/issues</url>
-  <url type="vcs-browser">https://github.com/SANSEVIERIA-OU/kalipso</url>
+  <url type="homepage">https://brianidavide.github.io/kalipso/</url>
+  <url type="bugtracker">https://github.com/brianidavide/kalipso/issues</url>
+  <url type="vcs-browser">https://github.com/brianidavide/kalipso</url>
   <content_rating type="oars-1.1" />
   <releases>
+    <release version="3.4" date="2026-12-16" type="stable">
+      <description>
+        <p>Kalipso moved to github.com/brianidavide/kalipso, with the website at brianidavide.github.io/kalipso. Settings and data are unchanged. The licence is now SANSEVIERIA License 1.1.</p>
+      </description>
+    </release>
     <release version="3.3" date="2026-11-12" type="stable">
       <description>
         <p>The script library's controls stay in place when you select scripts: Select and Done share one button, and New and Close stay in the header. In narrow panels and at large text, labels give way to icons in a fixed order.</p>

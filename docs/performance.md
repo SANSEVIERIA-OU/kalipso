@@ -34,7 +34,7 @@ The speech models are `vosk-model-small-it-0.22` with Linux Vosk 0.3.50, and `ti
 
 ### Native GitHub runners
 
-The same suite and budgets passed on all three native lanes at benchmark commit `c1ca32d` ([Linux run](https://github.com/SANSEVIERIA-OU/kalipso/actions/runs/42373025224), [Windows/macOS run](https://github.com/SANSEVIERIA-OU/kalipso/actions/runs/42373025215)). These are virtual runner machines, not the reporter's PC. Hardware differs, so the table describes those runs rather than ranking operating systems.
+The same suite and budgets passed on all three native lanes at benchmark commit `c1ca32d` ([Linux run](https://github.com/brianidavide/kalipso/actions/runs/42373025224), [Windows/macOS run](https://github.com/brianidavide/kalipso/actions/runs/42373025215)). These are virtual runner machines, not the reporter's PC. Hardware differs, so the table describes those runs rather than ranking operating systems.
 
 | Environment | Startup p50 / p95 | Edit-to-pixmap p95 | Idle reader RSS | Scrolling CPU, one core |
 | --- | ---: | ---: | ---: | ---: |
@@ -75,7 +75,7 @@ Upstream's [quantization fix](https://github.com/moonshine-ai/moonshine/blob/v0.
 
 ### Validation and unresolved macOS startup budget
 
-At dependency commit `10e711f`, local Linux CTest passed 22 tests with the LibreOffice-dependent test skipped. Browser accessibility, design/interaction and all 39 locale checks passed in Chromium, Firefox and WebKit with the pinned Node 26.13.0 and Playwright 1.65.0. GitHub [Linux native tests and benchmarks](https://github.com/SANSEVIERIA-OU/kalipso/actions/runs/42384781721), [browser checks](https://github.com/SANSEVIERIA-OU/kalipso/actions/runs/42384781730), desktop checks and Linux packaging passed. Windows native tests, real downloads/recognition, benchmarks and package build passed in the [platform workflow](https://github.com/SANSEVIERIA-OU/kalipso/actions/runs/42384781747).
+At dependency commit `10e711f`, local Linux CTest passed 22 tests with the LibreOffice-dependent test skipped. Browser accessibility, design/interaction and all 39 locale checks passed in Chromium, Firefox and WebKit with the pinned Node 26.13.0 and Playwright 1.65.0. GitHub [Linux native tests and benchmarks](https://github.com/brianidavide/kalipso/actions/runs/42384781721), [browser checks](https://github.com/brianidavide/kalipso/actions/runs/42384781730), desktop checks and Linux packaging passed. Windows native tests, real downloads/recognition, benchmarks and package build passed in the [platform workflow](https://github.com/brianidavide/kalipso/actions/runs/42384781747).
 
 **The platform workflow is not fully green.** macOS functional tests and native recognition passed in both attempts, but startup p95 was **2,285 ms**, then **2,523 ms** in a single repeat of the same commit, against the unchanged 2,000 ms ceiling. Medians were 1,398 and 1,415 ms. Both failures and their artifacts are retained; the failed startup gate stopped the remaining macOS measurements and dependent installer jobs. Do not describe those jobs as validated for this update. The earlier macOS baseline passed, but that alone does not establish whether the new failures reflect runner variability, environment changes or a regression. The next investigation is a paired old/new build on one runner, retaining individual launch samples and profiling Qt/font/window initialization. No budget was relaxed and no startup optimization is claimed here.
 
