@@ -231,7 +231,7 @@ jobs:
           version=$(sed -n 's/^project(Kalipso VERSION \([0-9.]*\).*/\1/p' CMakeLists.txt)
           major=${version%.*} step=${version#*.}
           if [ "$step" -gt 0 ]; then previous="$major.$((step - 1))"; else previous="$((major - 1)).9"; fi
-          docker run --rm -v "$PWD:/w" -w /w debian:trixie bash -euo pipefail -c '
+          docker run --rm -v "$PWD:/w" -w /w mirror.gcr.io/library/debian:trixie bash -euo pipefail -c '
             apt-get update -qq && apt-get install -y -qq wixl imagemagick python3 >/dev/null
             tools/make-msi.sh windows/kalipso "$0" installers/new
             tools/make-msi.sh windows/kalipso "$1" installers/old' "$version" "$previous"

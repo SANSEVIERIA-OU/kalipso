@@ -96,7 +96,7 @@ jobs:
       - name: Build in an Arch Linux container
         run: |
           mkdir -p out
-          docker run --rm -v "$PWD:/src" -v "$PWD/out:/out" archlinux:base-devel bash -euo pipefail -c '
+          docker run --rm -v "$PWD:/src" -v "$PWD/out:/out" mirror.gcr.io/library/archlinux:base-devel bash -euo pipefail -c '
             pacman -Syu --noconfirm --needed cmake ninja python qt6-base qt6-svg qt6-tools libpipewire pipewire hicolor-icon-theme >/dev/null
             /src/tools/build-arch-tarball.sh /src "${0#v}" /out' "$TAG"
           sudo chown -R "$(id -u):$(id -g)" out
@@ -144,7 +144,7 @@ jobs:
           (cd downloads/kalipso-windows-2022/kalipso && zip -qr "$GITHUB_WORKSPACE/dist/kalipso-$TAG-windows-x64.zip" .)
           # The Windows installer, from the same folder the Windows job built and started (tools/make-msi.sh),
           # with Debian 13's msitools (0.106), the version the installer was checked with.
-          docker run --rm -v "$PWD:/w" -w /w debian:trixie bash -euo pipefail -c '
+          docker run --rm -v "$PWD:/w" -w /w mirror.gcr.io/library/debian:trixie bash -euo pipefail -c '
             apt-get update -qq && apt-get install -y -qq wixl imagemagick python3 >/dev/null
             tools/make-msi.sh downloads/kalipso-windows-2022/kalipso "${0#v}" dist' "$TAG"
           sudo chown -R "$(id -u):$(id -g)" dist
